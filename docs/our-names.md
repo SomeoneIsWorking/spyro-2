@@ -18,6 +18,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80013A14` | `DrawSectionPlay` | `func_80013A14` | `titles/spyro2/core/draw_section.cpp` |  |
 | `0x800155A0` | `DrawSectionFactsDispatcher` | `func_800155A0` | `titles/spyro2/core/draw_section.h` |  |
 | `0x800156FC` | `BootPrefixFactsFrameDraw` | `func_800156FC` | `titles/spyro2/core/boot_facts.h` |  |
+| `0x800175A4` | `PauseMenuEnter` | `func_800175A4` | `titles/spyro2/core/continue_menu.cpp` | Enters the pause menu (game state 4); the `save` debug verb opens its save submenu (item word 0x800698F4, submenu 0x800698F8 = 1) after it. |
 | `0x80019928` | `LevelExit` | `func_80019928` | `titles/spyro2/core/warp.cpp` | The portal entry: a portal index enters that portal's level; a negative index leaves for this level's portal in its homeworld, as the pause menu's Exit Level calls it at 0x80018420. |
 | `0x8001A290` | `BossEntry` | `func_8001A290` | `titles/spyro2/core/warp.cpp` | The boss door's entry: game state 8 into the arena at the homeworld's id + 0x10. |
 | `0x8001B140` | `BootPrefixFactsFrameUpdate` | `func_8001B140` | `titles/spyro2/core/boot_facts.h` |  |
@@ -121,7 +122,10 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80067D00` | `g_DrawMotionGlows` | `D_80067D00` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80067E00` | `g_TitleTick` | `D_80067E00` | `titles/spyro2/core/warp.cpp` | The title image's tick and the start index state 5 passes to 0x80019230. |
 | `0x80067E0C` | `g_TitleScreenState` | `D_80067E0C` | `titles/spyro2/core/logo_facts.h` | The title screen's own state word; 2 holds the finished logo while "press start" waits. |
+| `0x80067E0C` | `g_SaveMenuState` | `D_80067E0C` | `titles/spyro2/core/continue_menu.cpp` |  |
 | `0x80067E14` | `g_StartIndex` | `D_80067E14` | `titles/spyro2/core/warp.cpp` |  |
+| `0x80067E24` | `g_LoadedSaveSlot` | `D_80067E24` | `titles/spyro2/core/continue_menu.cpp` | The slot the game was loaded from or last saved to, valid while 0x80067E20 is set. |
+| `0x80067E70` | `g_SaveFileImage` | `D_80067E70` | `titles/spyro2/core/continue_menu.cpp` | The card file image (0x1400 bytes: header, then three 0x600-byte slots, used flag at +0x11). |
 | `0x80067E98` | `g_DrawSectionFactsViewRotation` | `-` | `titles/spyro2/core/draw_section.h` |  |
 | `0x80067EAC` | `g_DrawSectionFactsCameraPosition` | `-` | `titles/spyro2/core/draw_section.h` |  |
 | `0x80067EB8` | `g_DrawSectionFactsDrawCameraPosition` | `-` | `titles/spyro2/core/draw_section.h` |  |
@@ -148,6 +152,15 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006AA1C` | `g_DrawMotionFlame` | `D_8006AA1C` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8006B300` | `g_RenderGlobalsVisibilityGroups` | `D_8006B300` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8006B400` | `g_DrawMotionBeams` | `D_8006B400` | `titles/spyro2/render/render_facts.h` |  |
+| `0x800709FC` | `LoadingAutosave` | `func_titlescreen_and_loading_800709FC` | `titles/spyro2/core/continue_menu.cpp` | The loading screens' autosave of the loaded slot: mode word 0x80067E04 1-4 read, write, read back, verify; 5 ends with the result in 0x80067E1C, 0 verified. |
+| `0x800769BC` | `SaveSlotApply` | `func_titlescreen_and_loading_800769BC` | `titles/spyro2/core/continue_menu.cpp` | Copies a 0x600-byte slot image into the game state. |
+| `0x800771FC` | `TitleLeaveToGame` | `func_titlescreen_and_loading_800771FC` | `titles/spyro2/core/continue_menu.cpp` | Leaves the title for the game: 0 as a load, 1 as a new game. |
+| `0x80077E3C` | `TitleCardLineDraw` | `func_titlescreen_and_loading_80077E3C` | `titles/spyro2/core/continue_menu.cpp` | The "Memory Card N, Triangle to Return" line at y 0x68. |
+| `0x80077E70` | `SaveMenuUpdate` | `func_titlescreen_and_loading_80077E70` | `titles/spyro2/core/continue_menu.cpp` | The pause menu's save menu (submenu 1): state word 0x80067E0C, 0xD writes the slot, 0xF reports it saved. |
+| `0x80079DF0` | `TitleSaveSelectUpdate` | `func_titlescreen_and_loading_80079DF0` | `titles/spyro2/core/continue_menu.cpp` | Title save select: mode 0x80067E04 2, menu 0x80067E0C 1 New Game / Load Game, 2 load slot, 3 new slot, 4 overwrite; selection 0x80067E14. |
+| `0x8007BFC4` | `TitleSaveSelectDraw` | `func_titlescreen_and_loading_8007BFC4` | `titles/spyro2/core/continue_menu.cpp` |  |
+| `0x8007D778` | `CardFileRead` | `func_titlescreen_and_loading_8007D778` | `titles/spyro2/core/continue_menu.cpp` | libmcrd-style read(port << 4, name, buffer, offset, bytes), asynchronous. |
+| `0x8007D9D0` | `CardFileWrite` | `func_titlescreen_and_loading_8007D9D0` | `titles/spyro2/core/continue_menu.cpp` | The write twin of 0x8007D778; a slot write is 0x600 bytes at 0x200 + slot * 0x600 of BASCUS-94425SP2RR. |
 
 ## Code sites
 
