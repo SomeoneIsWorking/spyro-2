@@ -137,3 +137,5 @@ g_RenderGlobalsRegisterSaveArea = 0x8006A9EC;
 g_DrawMotionFlame = 0x8006AA1C;
 g_RenderGlobalsVisibilityGroups = 0x8006B300;
 g_DrawMotionBeams = 0x8006B400;
+DeathFadeEnd = 0x80032E74; // type:func
+g_Lives = 0x8006712C;

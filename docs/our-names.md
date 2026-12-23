@@ -29,6 +29,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80023BB4` | `TerrainFactsEntry` | `func_80023BB4` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80029170` | `SkyFactsEntry` | `func_80029170` | `titles/spyro2/render/render_facts.h` |  |
 | `0x800296D0` | `SkyWaveConsumer` | `func_800296D0` | `titles/spyro2/render/render_facts.h` |  |
+| `0x80032E74` | `DeathFadeEnd` | `func_80032E74` | `titles/spyro2/core/runtime.cpp` | The end of a death's or level warp's fade: with the health below 0 it takes a life and starts the respawn, or the game over below 0 lives. |
 | `0x80041C50` | `DrawMotionAllocator` | `func_80041C50` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80041DBC` | `SpyroDrawerEntry` | `func_80041DBC` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80043858` | `MobyFactsEntry` | `func_80043858` | `titles/spyro2/render/render_facts.h` |  |
@@ -105,6 +106,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80067030` | `g_DrawSectionFactsPrimitiveCursor` | `D_80067030` | `titles/spyro2/core/draw_section.h` |  |
 | `0x80067034` | `g_DrawSectionFactsScratchEnd` | `D_80067034` | `titles/spyro2/core/draw_section.h` |  |
 | `0x800670C8` | `g_DrawSectionFactsGate` | `D_800670C8` | `titles/spyro2/core/draw_section.h` |  |
+| `0x8006712C` | `g_Lives` | `D_8006712C` | `titles/spyro2/core/runtime.cpp` | The lives left. |
 | `0x80067130` | `g_ConversationTimer` | `D_80067130` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80067134` | `g_ConversationMode` | `D_80067134` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8006715C` | `g_ExitDestination` | `D_8006715C` | `titles/spyro2/core/warp.cpp` | The level game state 7 fades out of and loads, set by the portal entry. |
