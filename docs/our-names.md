@@ -19,6 +19,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800155A0` | `DrawSectionFactsDispatcher` | `func_800155A0` | `titles/spyro2/core/draw_section.h` |  |
 | `0x800156FC` | `BootPrefixFactsFrameDraw` | `func_800156FC` | `titles/spyro2/core/boot_facts.h` |  |
 | `0x800175A4` | `PauseMenuEnter` | `func_800175A4` | `titles/spyro2/core/continue_menu.cpp` | Enters the pause menu (game state 4); the `save` debug verb opens its save submenu (item word 0x800698F4, submenu 0x800698F8 = 1) after it. |
+| `0x800176A4` | `PauseMenuUpdate` | `func_800176A4` | `titles/spyro2/core/game_options.cpp` | the pause menu's input and submenus |
 | `0x80019928` | `LevelExit` | `func_80019928` | `titles/spyro2/core/warp.cpp` | The portal entry: a portal index enters that portal's level; a negative index leaves for this level's portal in its homeworld, as the pause menu's Exit Level calls it at 0x80018420. |
 | `0x8001A290` | `BossEntry` | `func_8001A290` | `titles/spyro2/core/warp.cpp` | The boss door's entry: game state 8 into the arena at the homeworld's id + 0x10. |
 | `0x8001B140` | `BootPrefixFactsFrameUpdate` | `func_8001B140` | `titles/spyro2/core/boot_facts.h` |  |
@@ -26,6 +27,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8001B390` | `RenderFactsOverlayLinkEntry` | `func_8001B390` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8001BDB0` | `DrawSectionFactsPositionCopy` | `func_8001BDB0` | `titles/spyro2/core/draw_section.h` |  |
 | `0x8001C2F8` | `DrawSectionFactsCameraBuilder` | `func_8001C2F8` | `titles/spyro2/core/draw_section.h` |  |
+| `0x8001FA24` | `ApplyCameraOption` | `func_8001FA24` | `titles/spyro2/core/game_options.cpp` | sets the camera's axis word from the option |
 | `0x80023BB4` | `TerrainFactsEntry` | `func_80023BB4` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80029170` | `SkyFactsEntry` | `func_80029170` | `titles/spyro2/render/render_facts.h` |  |
 | `0x800296D0` | `SkyWaveConsumer` | `func_800296D0` | `titles/spyro2/render/render_facts.h` |  |
@@ -43,6 +45,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800520CC` | `SpriteEmitter` | `func_800520CC` | `titles/spyro2/render/hud_anchor.h` |  |
 | `0x80052498` | `HudSlideFunction` | `func_80052498` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8005251C` | `CounterDrawer` | `func_8005251C` | `titles/spyro2/render/hud_anchor.h` |  |
+| `0x80054170` | `PlayMenuOpenSound` | `func_80054170` | `titles/spyro2/core/game_options.cpp` | the pause menu's confirm sound |
 | `0x80054518` | `CreditsCheatEffect` | `func_80054518` | `titles/spyro2/core/debug_menu.cpp` | The cheat matcher 0x800543DC, run by the pause menu 0x800176A4, calls the effect with the matched table row; row 1 rolls the credits (0x8001A910, state 10). |
 | `0x8005478C` | `Crt0Entry` | `func_8005478C` | `titles/spyro2/core/runtime.cpp` |  |
 | `0x80057AE8` | `LibgteSetGeomScreen` | `func_80057AE8` | `titles/spyro2/core/runtime.cpp` |  |
@@ -91,6 +94,9 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80066358` | `g_GpuTimeoutPollCount` | `D_80066358` | `titles/spyro2/core/runtime.cpp` |  |
 | `0x800663B8` | `g_CdReadyCallbackPointer` | `D_800663B8` | `titles/spyro2/core/runtime.cpp` | libcd's CdReadyCallback word (0x800582A4 stores it). |
 | `0x80066618` | `g_VSyncQueryCounter` | `D_80066618` | `titles/spyro2/core/boot_facts.h` | A negative VSync returns this guest vblank count (lw at 0x80058F40, ++ at 0x8005ACB0); docs/issues/0160. |
+| `0x80066D48` | `g_OptionSoundVolume` | `D_80066D48` | `titles/spyro2/core/game_options.cpp` | sound effects volume, 0 to 10 |
+| `0x80066D4C` | `g_OptionMusicVolume` | `D_80066D4C` | `titles/spyro2/core/game_options.cpp` | music volume, 0 to 10 |
+| `0x80066D50` | `g_OptionStereo` | `D_80066D50` | `titles/spyro2/core/game_options.cpp` | 1 stereo, 0 mono |
 | `0x80066F00` | `g_PortalsPortalTable` | `D_80066F00` | `titles/spyro2/core/warp.cpp` | Trigger 0x8002AAFC's records and the portals its type 6 enters (0x80019928(index) at 0x8002AD98). |
 | `0x80066F14` | `g_MobyFactsFirstRecordWord` | `D_80066F14` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80066F18` | `g_DrawMotionParticles` | `D_80066F18` | `titles/spyro2/render/render_facts.h` |  |
@@ -109,6 +115,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006712C` | `g_Lives` | `D_8006712C` | `titles/spyro2/core/runtime.cpp` | The lives left. |
 | `0x80067130` | `g_ConversationTimer` | `D_80067130` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80067134` | `g_ConversationMode` | `D_80067134` | `titles/spyro2/render/render_facts.h` |  |
+| `0x80067144` | `g_OptionVoice` | `D_80067144` | `titles/spyro2/core/game_options.cpp` | 1 spoken lines on |
 | `0x8006715C` | `g_ExitDestination` | `D_8006715C` | `titles/spyro2/core/warp.cpp` | The level game state 7 fades out of and loads, set by the portal entry. |
 | `0x80067168` | `g_DrawSectionFactsBinMark` | `D_80067168` | `titles/spyro2/core/draw_section.h` |  |
 | `0x80067170` | `g_DrawSectionFactsScratchSize` | `D_80067170` | `titles/spyro2/core/draw_section.h` |  |
@@ -121,6 +128,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80067408` | `g_TerrainFactsFogColour` | `D_80067408` | `titles/spyro2/render/render_facts.h` |  |
 | `0x8006765C` | `g_GemCounter` | `D_8006765C` | `titles/spyro2/render/hud_anchor.h` | The two counter elements FUN_80053E78 passes to the counter drawer (80053F48 / 80053F94). |
 | `0x80067664` | `g_OrbCounter` | `D_80067664` | `titles/spyro2/render/hud_anchor.h` |  |
+| `0x800676A0` | `g_OptionMap` | `D_800676A0` | `titles/spyro2/core/game_options.cpp` | 1 shows the map |
 | `0x80067D00` | `g_DrawMotionGlows` | `D_80067D00` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80067E00` | `g_TitleTick` | `D_80067E00` | `titles/spyro2/core/warp.cpp` | The title image's tick and the start index state 5 passes to 0x80019230. |
 | `0x80067E0C` | `g_TitleScreenState` | `D_80067E0C` | `titles/spyro2/core/logo_facts.h` | The title screen's own state word; 2 holds the finished logo while "press start" waits. |
@@ -144,11 +152,17 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800681C8` | `g_DrawSectionFactsGameState` | `D_800681C8` | `titles/spyro2/core/draw_section.h` |  |
 | `0x8006820C` | `g_MobyFactsExitV0` | `D_8006820C` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80068214` | `g_MobyFactsCloseCursorHome` | `-` | `titles/spyro2/render/render_facts.h` |  |
+| `0x80068314` | `g_MusicLevel` | `D_80068314` | `titles/spyro2/core/game_options.cpp` | the music volume scaled to the CD's level |
 | `0x800683F0` | `g_TerrainFactsFoggedColours` | `D_800683F0` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80068C08` | `g_SkyWaveWave` | `D_80068C08` | `titles/spyro2/render/render_facts.h` |  |
 | `0x80068C94` | `g_MobyFactsMeshSlotTable` | `D_80068C94` | `titles/spyro2/render/render_facts.h` |  |
+| `0x800698BA` | `g_OptionActiveCamera` | `D_800698BA` | `titles/spyro2/core/game_options.cpp` | byte: 1 active, 0 passive |
 | `0x800698D4` | `g_DrawMotionShadow` | `-` | `titles/spyro2/render/render_facts.h` |  |
+| `0x800698EC` | `g_PauseFrames` | `D_800698EC` | `titles/spyro2/core/game_options.cpp` | frames in this phase (g_GameSubState) |
 | `0x800698F0` | `g_GameSubState` | `D_800698F0` | `titles/spyro2/render/render_facts.h` | The game state's step word: the level load's and the loading screen's sub-state. |
+| `0x800698F4` | `g_PauseItem` | `D_800698F4` | `titles/spyro2/core/game_options.cpp` | chosen row: 3 options, 4 sound |
+| `0x800698F8` | `g_PauseSubmenu` | `D_800698F8` | `titles/spyro2/core/game_options.cpp` | 0 the menu, 1 save, 2 options, 3 sound |
+| `0x80069914` | `g_PauseClosing` | `D_80069914` | `titles/spyro2/core/game_options.cpp` | nonzero while the menu closes |
 | `0x80069928` | `g_DrawSectionFactsBuffer0` | `D_80069928` | `titles/spyro2/core/draw_section.h` |  |
 | `0x8006999C` | `g_DrawSectionFactsBuffer1` | `-` | `titles/spyro2/core/draw_section.h` |  |
 | `0x80069F30` | `g_DrawMotionMeshes` | `D_80069F30` | `titles/spyro2/render/render_facts.h` |  |
